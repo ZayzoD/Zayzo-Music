@@ -902,7 +902,7 @@ What is wrong?
 
   return (
     <div className={`app-shell theme-${theme} motion-${motion} ${currentTrack?.audio_url ? 'has-global-player' : ''}`} ref={rootRef}>
-      <div className="ambient ambient-one" /><div className="ambient ambient-two" /><div className="grain" />
+      <div className="grain" />
       {displayedAnnouncement && !announcementDismissed && <div className="announcement-bar">
         <div className="announcement-inner"><span className="announcement-pulse"><Bell size={13} /></span><span>{displayedAnnouncement}</span><button aria-label={t.close} onClick={() => setAnnouncementDismissed(true)}><X size={15}/></button></div>
       </div>}
