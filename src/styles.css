@@ -1859,32 +1859,26 @@ html, body { min-height:100%; background:var(--bg); color:var(--text); transitio
 .hero-visual .hero-sound-core {
   width: min(264px, 57%);
   min-height: 158px;
-  border-color: color-mix(in srgb, var(--accent) 46%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line-strong));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.3),
-    inset 0 -22px 40px color-mix(in srgb,var(--accent-2) 13%,transparent),
-    0 26px 72px rgba(0,0,0,.36),
-    0 0 64px color-mix(in srgb,var(--accent) 30%,transparent),
-    0 0 118px color-mix(in srgb,var(--accent-2) 16%,transparent);
+    inset 0 1px 0 rgba(255,255,255,.24),
+    inset 0 -18px 35px color-mix(in srgb,var(--accent-2) 8%,transparent),
+    0 26px 72px rgba(0,0,0,.4),
+    0 0 58px color-mix(in srgb,var(--accent) 15%,transparent),
+    0 0 112px color-mix(in srgb,var(--accent-2) 7%,transparent);
 }
 .hero-visual .hero-star {
   font-size: 1.2em;
   opacity: .96;
   text-shadow:
-    0 0 7px color-mix(in srgb,var(--accent) 82%,white),
-    0 0 18px color-mix(in srgb,var(--accent) 76%,transparent),
-    0 0 30px color-mix(in srgb,var(--accent-2) 42%,transparent);
-  filter: drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 38%,transparent));
+    0 0 5px color-mix(in srgb,var(--accent) 58%,white),
+    0 0 13px color-mix(in srgb,var(--accent) 40%,transparent),
+    0 0 25px color-mix(in srgb,var(--accent-2) 18%,transparent);
+  filter: drop-shadow(0 0 2px color-mix(in srgb,var(--accent) 26%,transparent));
 }
 .hero-visual .star-a { font-size: 26px; }
 .hero-visual .star-b { font-size: 21px; }
-button:hover,
-button:focus-visible {
-  box-shadow:
-    0 0 17px color-mix(in srgb,var(--accent) 18%,transparent),
-    0 7px 22px color-mix(in srgb,var(--accent-2) 10%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.13);
-}
+/* Keyboard focus remains defined by the global focus-visible outline above. */
 @media (max-width: 780px) {
   .hero-visual .hero-sound-core {
     width: min(238px, 70%);
@@ -1893,38 +1887,37 @@ button:focus-visible {
 }
 
 
-/* ZAYZO RESONANCE — unified theme-aware glow system.
-   Glow intensity is intentionally limited to Very High and Ultra. */
+/* ZAYZO AMBIENT LIGHTING — diffuse atmosphere, material depth, and focused highlights.
+   Light belongs to the environment and meaningful focal points, not every component edge. */
 .app-shell.motion-very-high,
 .app-shell.motion-ultra {
-  --zayzo-glow-soft: color-mix(in srgb,var(--accent) 13%,transparent);
-  --zayzo-glow-mid: color-mix(in srgb,var(--accent) 22%,transparent);
-  --zayzo-glow-edge: color-mix(in srgb,var(--accent-2) 15%,transparent);
+  --zayzo-ambient-main: color-mix(in srgb,var(--accent) 5.5%,transparent);
+  --zayzo-ambient-side: color-mix(in srgb,var(--accent-2) 3.5%,transparent);
+  --zayzo-pointer-light: color-mix(in srgb,var(--accent) 7%,transparent);
 }
-.app-shell.motion-very-high .site-header,
-.app-shell.motion-ultra .site-header,
-.app-shell.motion-very-high .main-nav,
-.app-shell.motion-ultra .main-nav,
-.app-shell.motion-very-high .global-player,
-.app-shell.motion-ultra .global-player,
-.app-shell.motion-very-high .section-block,
-.app-shell.motion-ultra .section-block,
-.app-shell.motion-very-high .discovery-band,
-.app-shell.motion-ultra .discovery-band,
-.app-shell.motion-very-high .owner-sidebar,
-.app-shell.motion-ultra .owner-sidebar,
-.app-shell.motion-very-high .owner-welcome,
-.app-shell.motion-ultra .owner-welcome,
-.app-shell.motion-very-high .detail-hero,
-.app-shell.motion-ultra .detail-hero,
-.app-shell.motion-very-high .community-layout > *,
-.app-shell.motion-ultra .community-layout > * {
-  box-shadow:
-    0 0 28px var(--zayzo-glow-soft),
-    0 0 62px var(--zayzo-glow-edge),
-    inset 0 1px 0 color-mix(in srgb,var(--accent) 7%,transparent);
-  border-color: color-mix(in srgb,var(--accent) 20%,var(--line-strong));
+.app-shell.motion-ultra {
+  --zayzo-ambient-main: color-mix(in srgb,var(--accent) 7%,transparent);
+  --zayzo-ambient-side: color-mix(in srgb,var(--accent-2) 4.5%,transparent);
+  --zayzo-pointer-light: color-mix(in srgb,var(--accent) 9%,transparent);
 }
+.app-shell.motion-very-high,
+.app-shell.motion-ultra {
+  background-image:
+    radial-gradient(ellipse 68% 36% at 50% 0%,var(--zayzo-ambient-main),transparent 74%),
+    radial-gradient(ellipse 34% 28% at 92% 56%,var(--zayzo-ambient-side),transparent 76%),
+    linear-gradient(180deg,var(--bg),var(--bg-2) 53%,var(--bg));
+}
+.app-shell.motion-very-high .ambient,
+.app-shell.motion-ultra .ambient {
+  filter:blur(124px);
+  opacity:.085;
+}
+.app-shell.motion-ultra .ambient {
+  filter:blur(138px);
+  opacity:.105;
+}
+
+/* Keep the actual surfaces quiet; their existing fills and borders carry the structure. */
 .app-shell.motion-very-high .reveal-card,
 .app-shell.motion-ultra .reveal-card,
 .app-shell.motion-very-high .game-card,
@@ -1939,18 +1932,22 @@ button:focus-visible {
 .app-shell.motion-ultra .vip-card,
 .app-shell.motion-very-high .hero-floating-card,
 .app-shell.motion-ultra .hero-floating-card,
-.app-shell.motion-very-high .global-player {
+.app-shell.motion-very-high .global-player,
+.app-shell.motion-ultra .global-player {
   box-shadow:
-    0 8px 30px color-mix(in srgb,var(--accent) 10%,transparent),
-    0 0 25px color-mix(in srgb,var(--accent) 12%,transparent),
-    inset 0 1px 0 rgba(255,255,255,.07);
-  transition: box-shadow .42s ease,border-color .42s ease,background-color .42s ease,filter .42s ease;
+    0 14px 34px rgba(0,0,0,.23),
+    inset 0 1px 0 rgba(255,255,255,.045);
+  transition:box-shadow .38s ease,border-color .38s ease,background-color .38s ease,transform .38s ease;
 }
+
+/* Floating Hero chips read as glass over the ambient light, not as neon signs. */
 .app-shell.motion-very-high .hero-floating-card,
 .app-shell.motion-ultra .hero-floating-card {
   color:var(--text);
-  background:color-mix(in srgb,var(--surface-raised) 88%,var(--accent) 4%);
-  border-color:color-mix(in srgb,var(--accent) 30%,var(--line-strong));
+  background:color-mix(in srgb,var(--surface-raised) 94%,var(--accent) 2%);
+  border-color:var(--line-strong);
+  backdrop-filter:blur(18px) saturate(125%);
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
 }
 .app-shell.motion-very-high .hero-floating-card b,
 .app-shell.motion-ultra .hero-floating-card b { color:var(--text); }
@@ -1959,78 +1956,82 @@ button:focus-visible {
 .app-shell.motion-very-high .hero-floating-card .floating-icon,
 .app-shell.motion-ultra .hero-floating-card .floating-icon {
   color:var(--accent);
-  background:color-mix(in srgb,var(--accent) 13%,var(--panel));
+  background:color-mix(in srgb,var(--accent) 8%,var(--panel));
 }
 .app-shell.motion-very-high .hero-floating-card .music-float,
 .app-shell.motion-ultra .hero-floating-card .music-float {
   color:var(--accent-2);
-  background:color-mix(in srgb,var(--accent-2) 14%,var(--panel));
+  background:color-mix(in srgb,var(--accent-2) 8%,var(--panel));
 }
+
+/* A hover is a small change in material and elevation, not a luminous outline. */
+.app-shell.motion-very-high .reveal-card:hover,
+.app-shell.motion-ultra .reveal-card:hover,
+.app-shell.motion-very-high .game-card:hover,
+.app-shell.motion-ultra .game-card:hover,
+.app-shell.motion-very-high .track-card:hover,
+.app-shell.motion-ultra .track-card:hover,
+.app-shell.motion-very-high .code-card:hover,
+.app-shell.motion-ultra .code-card:hover,
+.app-shell.motion-very-high .collection-card:hover,
+.app-shell.motion-ultra .collection-card:hover,
+.app-shell.motion-very-high .vip-card:hover,
+.app-shell.motion-ultra .vip-card:hover,
+.app-shell.motion-very-high .hero-floating-card:hover,
+.app-shell.motion-ultra .hero-floating-card:hover {
+  border-color:color-mix(in srgb,var(--accent) 23%,var(--line-strong));
+  box-shadow:
+    0 19px 42px rgba(0,0,0,.27),
+    inset 0 1px 0 rgba(255,255,255,.075);
+}
+
+/* Existing pointer-following card light is retained as a faint surface reflection. */
+.app-shell.motion-very-high .reveal-card::after,
+.app-shell.motion-ultra .reveal-card::after {
+  background:radial-gradient(250px circle at var(--pointer-x,50%) var(--pointer-y,50%),var(--zayzo-pointer-light),transparent 73%);
+  transition:opacity .32s ease;
+}
+.app-shell.motion-ultra .reveal-card::after {
+  background:radial-gradient(285px circle at var(--pointer-x,50%) var(--pointer-y,50%),var(--zayzo-pointer-light),transparent 74%);
+}
+
+/* Controls keep tactile depth; only the primary action keeps a gentle branded lift. */
 .app-shell.motion-very-high .primary-button,
-.app-shell.motion-ultra .primary-button,
+.app-shell.motion-ultra .primary-button {
+  box-shadow:
+    0 7px 22px rgba(0,0,0,.2),
+    inset 0 1px 0 rgba(255,255,255,.56);
+}
+.app-shell.motion-very-high .primary-button:hover,
+.app-shell.motion-ultra .primary-button:hover {
+  box-shadow:
+    0 11px 28px rgba(0,0,0,.24),
+    inset 0 1px 0 rgba(255,255,255,.62);
+}
 .app-shell.motion-very-high .icon-button,
 .app-shell.motion-ultra .icon-button,
 .app-shell.motion-very-high .global-player-toggle,
 .app-shell.motion-ultra .global-player-toggle {
-  box-shadow:0 0 18px color-mix(in srgb,var(--accent) 18%,transparent),0 5px 20px rgba(0,0,0,.16);
+  box-shadow:
+    0 5px 16px rgba(0,0,0,.18),
+    inset 0 1px 0 rgba(255,255,255,.065);
 }
-.app-shell.motion-very-high .reveal-card:hover,
-.app-shell.motion-ultra .reveal-card:hover,
-.app-shell.motion-very-high .hero-floating-card:hover,
-.app-shell.motion-ultra .hero-floating-card:hover,
-.app-shell.motion-very-high .primary-button:hover,
-.app-shell.motion-ultra .primary-button:hover,
 .app-shell.motion-very-high .icon-button:hover,
 .app-shell.motion-ultra .icon-button:hover,
 .app-shell.motion-very-high .global-player-toggle:hover,
 .app-shell.motion-ultra .global-player-toggle:hover {
-  border-color:color-mix(in srgb,var(--accent) 58%,var(--line-strong));
-  box-shadow:0 0 26px color-mix(in srgb,var(--accent) 25%,transparent),0 12px 34px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.13);
+  border-color:var(--line-strong);
+  box-shadow:
+    0 8px 20px rgba(0,0,0,.22),
+    inset 0 1px 0 rgba(255,255,255,.09);
 }
-.app-shell.motion-very-high .reveal-card::before,
-.app-shell.motion-ultra .reveal-card::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  pointer-events:none;
-  opacity:0;
-  background:radial-gradient(240px circle at var(--pointer-glow,50% 50%),color-mix(in srgb,var(--accent) 15%,transparent),transparent 72%);
-  transition:opacity .35s ease;
-}
-.app-shell.motion-very-high .reveal-card:hover::before,
-.app-shell.motion-ultra .reveal-card:hover::before,
 
-.app-shell.motion-ultra {
-  --zayzo-glow-soft: color-mix(in srgb,var(--accent) 19%,transparent);
-  --zayzo-glow-mid: color-mix(in srgb,var(--accent) 31%,transparent);
-  --zayzo-glow-edge: color-mix(in srgb,var(--accent-2) 23%,transparent);
-}
-.app-shell.motion-ultra .site-header,
-.app-shell.motion-ultra .main-nav,
-.app-shell.motion-ultra .global-player,
-.app-shell.motion-ultra .section-block,
-.app-shell.motion-ultra .discovery-band,
-.app-shell.motion-ultra .owner-sidebar,
-.app-shell.motion-ultra .owner-welcome,
-.app-shell.motion-ultra .detail-hero {
-  box-shadow:0 0 38px var(--zayzo-glow-mid),0 0 88px var(--zayzo-glow-edge),inset 0 1px 0 color-mix(in srgb,var(--accent) 10%,transparent);
-}
-.app-shell.motion-ultra .reveal-card,
-.app-shell.motion-ultra .game-card,
-.app-shell.motion-ultra .track-card,
-.app-shell.motion-ultra .code-card,
-.app-shell.motion-ultra .collection-card,
-.app-shell.motion-ultra .vip-card,
-.app-shell.motion-ultra .hero-floating-card {
-  box-shadow:0 10px 38px color-mix(in srgb,var(--accent) 16%,transparent),0 0 42px color-mix(in srgb,var(--accent-2) 13%,transparent),inset 0 1px 0 rgba(255,255,255,.1);
-}
 @media (hover:hover) and (pointer:fine) {
   .app-shell.motion-very-high .reveal-card:hover,
   .app-shell.motion-ultra .reveal-card:hover,
   .app-shell.motion-very-high .hero-floating-card:hover,
   .app-shell.motion-ultra .hero-floating-card:hover {
-    filter:saturate(1.08);
+    filter:saturate(1.035);
   }
 }
 @media (max-width:780px) {
@@ -2049,3 +2050,4 @@ button:focus-visible {
   .app-shell.motion-very-high *,
   .app-shell.motion-ultra * { transition:none !important; }
 }
+
