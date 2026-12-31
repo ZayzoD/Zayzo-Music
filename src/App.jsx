@@ -264,6 +264,39 @@ What is wrong?
     });
   }, [page, motion, motionRank, playerPlaying, prefersReducedMotion]);
 
+  // Shared pointer field for interactive surfaces; no per-card listeners.
+  useEffect(() => {
+    const shell = rootRef.current;
+    if (!shell || motionRank < 3 || prefersReducedMotion) return undefined;
+    const targets = '.reveal-card, .hero-floating-card, .primary-button, .icon-button, .global-player, .section-block, .site-header, .main-nav';
+    let activeTarget = null;
+    const onMove = (event) => {
+      const target = event.target.closest?.(targets);
+      if (!target || !shell.contains(target)) {
+        if (activeTarget) activeTarget.style.removeProperty('--pointer-glow');
+        activeTarget = null;
+        return;
+      }
+      if (activeTarget && activeTarget !== target) activeTarget.style.removeProperty('--pointer-glow');
+      activeTarget = target;
+      const rect = target.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100));
+      const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100));
+      target.style.setProperty('--pointer-glow', `${x}% ${y}%`);
+    };
+    const onLeave = () => {
+      if (activeTarget) activeTarget.style.removeProperty('--pointer-glow');
+      activeTarget = null;
+    };
+    shell.addEventListener('pointermove', onMove, { passive: true });
+    shell.addEventListener('pointerleave', onLeave, { passive: true });
+    return () => {
+      shell.removeEventListener('pointermove', onMove);
+      shell.removeEventListener('pointerleave', onLeave);
+      onLeave();
+    };
+  }, [motionRank, prefersReducedMotion]);
+
   useEffect(() => {
     if (!contentLoaded) return;
     const defaults = data.appearance_settings || {};
