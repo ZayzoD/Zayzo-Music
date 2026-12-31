@@ -388,7 +388,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .site-header { padding:12px 12px 0; }.main-content { padding:0 12px 42px; }.header-search { order:3; flex:1 1 100%; max-width:none; }.header-top { flex-wrap:wrap; }.brand { margin-right:auto; }.header-actions { margin-left:auto; }.header-top { row-gap:10px; }.header-search { margin-bottom:2px; }
   .main-nav { top:105px; left:12px; right:12px; }.main-nav.nav-open { z-index:28; }
   .hero-section { padding:42px 3px 58px; }.hero-copy h1 { font-size:42px; }.hero-copy > p { font-size:11px; }.hero-actions { gap:14px; }.primary-button { min-height:43px; padding:0 14px; font-size:10px; }.hero-proof { gap:12px; margin-top:33px; font-size:7px; }
-  .hero-visual { height:260px; margin-top:14px; transform:scale(.72); margin-bottom:-62px; }.fc-top { top:36px; right:-5px; }.fc-bottom { bottom:37px; left:-5px; }.hero-floating-card { min-width:154px; padding:8px 10px; }.hero-orbit { width:330px; }.hero-center-emblem { width:155px; height:155px; }.hero-center-emblem > span { font-size:61px; }
+   height:260px; margin-top:14px; transform:scale(.72); margin-bottom:-62px; }.fc-top { top:36px; right:-5px; }.fc-bottom { bottom:37px; left:-5px; }.hero-floating-card { min-width:154px; padding:8px 10px; }.hero-orbit { width:330px; }.hero-center-emblem { width:155px; height:155px; }.hero-center-emblem > span { font-size:61px; }
   .stats-row { gap:5px; }.stat-item { gap:9px; padding:7px 7px; }.stat-icon { width:32px; height:32px; }.stat-item strong { font-size:17px; }.stat-item small { font-size:8px; }
   .section-block { padding-top:21px; padding-bottom:30px; }.section-heading { margin-bottom:15px; }.section-heading h2 { font-size:22px; }.section-action { font-size:8px; }
   .game-grid { gap:8px; }.game-image-wrap { height:112px; }.game-image-top { inset:7px 7px auto; }.favorite-button { width:28px; height:28px; }.featured-tag { font-size:6px; padding:5px 6px; }.game-card-copy { padding:10px; }.card-title-line h3,.track-title-row h3 { font-size:11px; }.game-card-copy > p { min-height:33px; margin:6px 0 10px; font-size:7px; }.game-card-footer { font-size:7px; }
@@ -570,7 +570,7 @@ body.rtl { font-family: 'Vazirmatn','Outfit',sans-serif; }
 .hero-copy h1 { font-size: clamp(48px,5.6vw,82px); line-height: 1.01; letter-spacing: -.075em; margin-top: 21px; }
 .hero-copy > p { max-width: 540px; font-size: clamp(14px,1.1vw,16px); line-height: 1.9; }
 .hero-proof { margin-top: 34px; }
-.hero-visual { height: 390px; transform: scale(1.04); }
+ height: 390px; transform: scale(1.04); }
 .orb-large { width: min(390px,85%); height: min(390px,85%); }
 .hero-orbit.orbit-one { width: 430px; height: 190px; }
 .hero-orbit.orbit-two { width: 360px; height: 250px; }
@@ -628,7 +628,7 @@ body.rtl { font-family: 'Vazirmatn','Outfit',sans-serif; }
 @media (max-width:980px) {
   .hero-section { grid-template-columns:1fr .85fr; min-height:450px; gap:10px; padding-left:8px; padding-right:8px; }
   .hero-copy h1 { font-size:clamp(42px,6vw,64px); }
-  .hero-visual { transform:scale(.88); }
+   transform:scale(.88); }
   .game-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:700px) {
@@ -640,7 +640,7 @@ body.rtl { font-family: 'Vazirmatn','Outfit',sans-serif; }
   .hero-copy > p { font-size:13px; }
   .hero-actions { margin-top:22px; gap:16px; }
   .hero-proof { margin-top:25px; gap:13px; }
-  .hero-visual { height:270px; margin-top:6px; transform:scale(.86); transform-origin:center top; }
+   height:270px; margin-top:6px; transform:scale(.86); transform-origin:center top; }
   .hero-bottomline { position:static; margin-top:-22px; font-size:7px; }
   .stats-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:4px 0 10px; padding:12px 0 20px; }
   .stat-item { border:0; padding:8px 9px; min-height:58px; }
@@ -1889,5 +1889,24 @@ button:focus-visible {
   .hero-visual .hero-sound-core {
     width: min(238px, 70%);
     min-height: 148px;
+  }
+}
+/* Mobile hero backdrop expansion */
+@media (max-width: 780px) {
+  .hero-visual-backdrop {
+    width: 145%;
+    height: 145%;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+  }
+
+  .hero-visual {
+    overflow: visible;
+  }
+
+  .hero-visual-backdrop span {
+    filter: blur(2px);
   }
 }
