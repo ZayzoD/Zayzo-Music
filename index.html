@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      try {
+        localStorage.removeItem('zayzo-mouse-trail');
+        const allowedThemes = ['glass', 'dark', 'ice', 'obsidian', 'amethyst', 'aurora', 'ember', 'paper'];
+        const savedTheme = localStorage.getItem('zayzo-theme');
+        document.documentElement.dataset.theme = allowedThemes.includes(savedTheme) ? savedTheme : 'ice';
+      } catch {
+        document.documentElement.dataset.theme = 'ice';
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b14" />
+    <meta name="description" content="Zayzo Music — discover Roblox games, Roblox audio IDs, news and a curated music library." />
+    <meta name="keywords" content="Zayzo Music, Roblox games, Roblox audio IDs, Roblox music, Roblox news" />
+    <meta name="author" content="Zayzo Music" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zayzo Music" />
+    <meta property="og:title" content="Zayzo Music — Roblox Games, Audio IDs & Music" />
+    <meta property="og:description" content="Discover Roblox games, audio IDs, news and music in one organized place." />
+    <meta property="og:image" content="%BASE_URL%og-cover.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zayzo Music" />
+    <meta name="twitter:description" content="Roblox games, audio IDs, news and music." />
+    <meta name="twitter:image" content="%BASE_URL%og-cover.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <title>Zayzo Music v1.8 — Roblox Games, Audio IDs & Music</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Zayzo Music",
+        "alternateName": ["Zayzo", "Zayzo Roblox Music"],
+        "description": "A curated hub for Roblox games, audio IDs, news and music.",
+        "inLanguage": ["en", "fa"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><div class="boot-screen"><div class="boot-mark">Z<span>.</span></div><div class="boot-line"></div></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

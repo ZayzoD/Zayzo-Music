@@ -1,0 +1,27 @@
+{
+  "name": "zayzo-music",
+  "private": true,
+  "version": "1.8.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate:content && vite build && node scripts/prepare-seo.mjs",
+    "preview": "vite preview",
+    "check": "node --check src/githubStore.js && node --check src/i18n.js && node --check vite.config.js && npm run validate:content && vite build --emptyOutDir",
+    "owner:setup": "node scripts/setup-local-owner.mjs",
+    "validate:content": "node scripts/validate-content.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "check:syntax": "node --check src/githubStore.js && node --check src/i18n.js && node --check src/visualEngine.js && node --check vite.config.js && node --check site.config.mjs && node --check scripts/prepare-seo.mjs && node --check scripts/setup-local-owner.mjs && node --check scripts/validate-content.mjs && node --check scripts/check-assets.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.17",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.1",
+    "vite": "^7.2.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "platform": "github-pages-static",
+  "settings": {
+    "payment_identifier": "",
+    "payment_label": "شناسه پرداخت",
+    "payment_instructions": ""
+  },
+  "memberships": [],
+  "reviewed_orders": [],
+  "generated_at": null
+}

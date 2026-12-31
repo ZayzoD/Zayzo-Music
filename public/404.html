@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting — Zayzo Music</title>
+  <script>
+    (function () {
+      var base = '__ZAYZO_BASE_PATH__';
+      if (!base || base.indexOf('__') === 0) base = '/';
+      var path = location.pathname;
+      if (base !== '/' && path.indexOf(base) === 0) path = path.slice(base.length);
+      else if (base === '/') path = path.replace(/^\/+/, '');
+      var query = new URLSearchParams(location.search);
+      query.set('p', path.replace(/^\/+|\/+$/g, ''));
+      location.replace(base + '?' + query.toString() + location.hash);
+    })();
+  </script>
+</head>
+<body>Redirecting to Zayzo Music…</body>
+</html>
