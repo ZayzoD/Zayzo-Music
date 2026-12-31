@@ -40,7 +40,7 @@ export function readOwnerVipDraft() {
 }
 
 export async function loadPublishedContent() {
-  const url = 'https://raw.githubusercontent.com/ZayzoD/Zayzo-Music/refs/heads/main/Zayzo-Music-v1.4/zayzo-music/public/data/site.json';
+  const url = 'https://raw.githubusercontent.com/ZayzoD/Zayzo-Music/refs/heads/main/public/data/site.json';
 
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Could not load site content (${response.status}).`);
