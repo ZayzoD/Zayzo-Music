@@ -1493,7 +1493,10 @@ html, body { min-height:100%; background:var(--bg); color:var(--text); transitio
 .motion-ultra .reveal-card:hover .card-image img { transform:scale(1.065); filter:saturate(1.1) contrast(1.025); }
 
 .motion-very-high .ambient,
-.motion-ultra .ambient { opacity:.9; filter:blur(2px); }
+.motion-ultra .ambient {
+  opacity: .28;
+  filter: blur(110px);
+}
 .motion-very-high .app-shell { background-image:radial-gradient(ellipse at 12% 18%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 38%),radial-gradient(ellipse at 88% 42%,color-mix(in srgb,var(--accent-2) 6%,transparent),transparent 42%); }
 .motion-ultra .app-shell {
   background-image:radial-gradient(ellipse at 12% 18%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 38%),radial-gradient(ellipse at 88% 42%,color-mix(in srgb,var(--accent-2) 8%,transparent),transparent 42%);
